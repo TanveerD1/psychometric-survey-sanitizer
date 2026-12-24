@@ -1,0 +1,27 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments & secrets
+.venv/
+venv/
+.env
+.env.*
+
+# Test & notebook caches
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Logs & temporary files
+*.log
+*.tmp
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Explicitly keep portfolio artifacts & synthetic datasets tracked
+!outputs/
+!outputs/**
+!data/*.csv
