@@ -1,6 +1,8 @@
 # Psychometric Survey Sanitizer
 
-> **Live Interactive Dashboard:** [https://tanveerd1.github.io/psychometric-survey-sanitizer/](https://tanveerd1.github.io/psychometric-survey-sanitizer/) · **Repository:** [github.com/TanveerD1/psychometric-survey-sanitizer](https://github.com/TanveerD1/psychometric-survey-sanitizer)
+[![Launch Live Interactive Dashboard](https://img.shields.io/badge/Live_Dashboard-Launch_Interactive-0284C7?style=for-the-badge)](https://tanveerd1.github.io/psychometric-survey-sanitizer/)
+
+**Portfolio Hub:** [tanveerd1.github.io](https://tanveerd1.github.io/) · **Flagship SaaS:** [BehaviorOS](https://github.com/TanveerD1/behavior-os-engine) · **Source:** [github.com/TanveerD1/psychometric-survey-sanitizer](https://github.com/TanveerD1/psychometric-survey-sanitizer)
 
 **Automated Response-Quality Auditing, Reliability Validation, and Factor-Structure Diagnostics for NGOs, M&E Consultancies, and UX/HR Research Teams**
 
