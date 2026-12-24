@@ -109,6 +109,22 @@
     }
     .viewer-bar a { color: var(--accent); text-decoration: none; font-weight: 600; }
     iframe { width: 100%; height: 680px; border: 0; display: block; background: #fff; }
+    .guide-box {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+    }
+    .guide-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .guide-title { margin: 0; font-size: 1rem; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+    .guide-badge { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #0b1120; background: var(--accent); padding: 3px 9px; border-radius: 999px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .guide-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; }
+    .guide-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 5px; }
+    .guide-text { margin: 0; font-size: 0.88rem; color: #e2e8f0; line-height: 1.5; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .chip {
       font-size: 0.82rem;
@@ -184,6 +200,27 @@
       <iframe id="chartFrame" src="efa_scree_plot.html" title="Psychometric Survey Sanitizer interactive chart" loading="lazy"></iframe>
     </section>
 
+    <section class="guide-box" id="chartGuide" aria-live="polite">
+      <div class="guide-head">
+        <h2 class="guide-title">What This Chart Shows &amp; What To Do</h2>
+        <span class="guide-badge" id="guideBadge">EFA Scree Plot</span>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <div class="guide-label">What It Measures</div>
+          <p class="guide-text" id="guideMeasures">Counts how many distinct themes ("factors") genuinely exist inside your 24 survey questions using Eigenvalues (navy line) and cumulative variance explained (purple bars).</p>
+        </div>
+        <div class="guide-item">
+          <div class="guide-label">Good vs. Bad Signal</div>
+          <p class="guide-text" id="guideSignal">Good: a sharp "elbow" drop after Factor 4, with exactly 4 dots above the dashed red Kaiser line at 1.0 (7.33, 3.10, 2.48, 1.92) and Factor 5 falling to 0.69. Bad: a flat slope with fewer dots above 1.0 than planned topics.</p>
+        </div>
+        <div class="guide-item">
+          <div class="guide-label">Decision Rule</div>
+          <p class="guide-text" id="guideRule">Only report separate scores for the number of dots sitting above the red dashed 1.0 line (4 constructs here). If two topics merge below 1.0, simplify the questionnaire before reporting sub-scores to donors or executives.</p>
+        </div>
+      </div>
+    </section>
+
     <div class="chips">
       <a class="chip" href="efa_scree_plot.html" target="_blank" rel="noopener">EFA Scree Plot ↗</a>
       <a class="chip" href="factor_loading_heatmap.html" target="_blank" rel="noopener">Factor Loading Heatmap ↗</a>
@@ -196,11 +233,37 @@
   </div>
 
   <script>
+    const chartGuides = {
+      'efa_scree_plot.html': {
+        badge: 'EFA Scree Plot',
+        measures: 'Counts how many distinct themes ("factors") genuinely exist inside your 24 survey questions using Eigenvalues (navy line) and cumulative variance explained (purple bars).',
+        signal: 'Good: a sharp "elbow" drop after Factor 4, with exactly 4 dots above the dashed red Kaiser line at 1.0 (7.33, 3.10, 2.48, 1.92) and Factor 5 falling to 0.69. Bad: a flat slope with fewer dots above 1.0 than planned topics.',
+        rule: 'Only report separate scores for the number of dots sitting above the red dashed 1.0 line (4 constructs here). If two topics merge below 1.0, simplify the questionnaire before reporting sub-scores to donors or executives.'
+      },
+      'factor_loading_heatmap.html': {
+        badge: 'Factor Loading Heatmap',
+        measures: 'Shows how strongly each of the 24 survey questions ties to each of the 4 underlying themes after Varimax rotation (darker blue = stronger match; pale/white = cleanly unrelated).',
+        signal: 'Good: 4 crisp dark-blue diagonal blocks (0.62–0.78) with near-zero cells elsewhere. Bad: dashed orange [CROSS] boxes where one question pulls strongly on two themes at once (PU_4: 0.56 / 0.50; AI_4: 0.49 / 0.53).',
+        rule: 'Rewrite or split any question flagged with [CROSS] (|loading| > 0.40 on 2+ factors) before launching the next survey wave so respondents aren\'t answering two ideas in a single rating.'
+      }
+    };
     const tabs = document.querySelectorAll('.tab');
     const frame = document.getElementById('chartFrame');
     const titleEl = document.getElementById('viewerTitle');
     const linkEl = document.getElementById('viewerLink');
     const fullBtn = document.getElementById('openFullBtn');
+    const guideBadge = document.getElementById('guideBadge');
+    const guideMeasures = document.getElementById('guideMeasures');
+    const guideSignal = document.getElementById('guideSignal');
+    const guideRule = document.getElementById('guideRule');
+    function updateGuide(src) {
+      const g = chartGuides[src];
+      if (!g) return;
+      guideBadge.textContent = g.badge;
+      guideMeasures.textContent = g.measures;
+      guideSignal.textContent = g.signal;
+      guideRule.textContent = g.rule;
+    }
     tabs.forEach(btn => {
       btn.addEventListener('click', () => {
         tabs.forEach(b => b.classList.remove('active'));
@@ -211,6 +274,7 @@
         titleEl.innerHTML = 'Active View: <strong>' + label + '</strong>';
         linkEl.href = src;
         fullBtn.href = src;
+        updateGuide(src);
       });
     });
   </script>
