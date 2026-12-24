@@ -76,6 +76,20 @@ flowchart LR
 
 ---
 
+## Data Provenance, Assumptions & Limitations
+
+- **Data Provenance:** All reported metrics, figures, and artifacts are generated from a deterministic synthetic dataset (`data/generate_synthetic_data.py`, `seed=42`; 2,500 simulated respondents × 24 items) engineered to mirror real-world survey structures and known ground-truth anomalies (speeders, straight-liners, contradictions, and two cross-loading items)—**not** proprietary client or field-survey records.
+- **Key Statistical Assumptions:**
+  - **Missingness Mechanism:** Minor gaps are median-imputed assuming data are Missing Completely at Random (MCAR) or Missing at Random (MAR); systematic item non-response (MNAR) on sensitive questions will bias Cronbach's α and factor loadings if imputed naively.
+  - **Likert Interval Scaling:** Pearson correlation-based EFA treats 5-point ordinal Likert items as approximately continuous/interval; heavily skewed or bimodal items are better modeled with polychoric correlations and ordinal factor extraction.
+  - **Threshold Sensitivity:** Fixed behavioral cutoffs (`completion_seconds < 45s`, zero-variance block counts, `≥2.25` reverse-item divergence) trade off sensitivity against false exclusions—legitimate fast readers or strongly opinionated respondents may be quarantined without sensitivity checks.
+  - **Unmodeled Response Styles:** Cultural, linguistic, and acquiescence/extreme-response biases across locales or enumerators are not explicitly modeled and can inflate apparent construct correlations.
+- **Before Production Deployment:**
+  - Recalibrate latency floors, contradiction thresholds, and missingness rules on a piloted sample from the target population and instrument length, reviewing quarantined edge cases manually rather than dropping rows blindly.
+  - Confirm EFA item flags with a domain psychometrician or Confirmatory Factor Analysis (CFA) on an independent wave, and establish ongoing per-wave monitoring for enumerator effects and drift before reporting to donors or executives.
+
+---
+
 ## Quickstart Commands
 
 ```powershell
